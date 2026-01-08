@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кондитерская Чубарова: Пряничная Любовь</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #fff5eb;
+            color: #4a3728;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3%3Ctext x='5' y='15' fill='%238d5524' fill-opacity='0.03' font-family='Playfair Display' font-size='12'%3EЧубаров%3C/text%3E%3C/svg%3E");
+        }
+        .font-handwriting { font-family: 'Caveat', cursive; }
+        .font-brand { font-family: 'Playfair Display', serif; }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .floating { animation: float 4s ease-in-out infinite; }
+        .chubarov-seal {
+            background: radial-gradient(circle, #c68642 0%, #8d5524 100%);
+            border: 3px double #fcd34d;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        @keyframes cinema-fade {
+            0% { opacity: 0; backdrop-filter: blur(0px); }
+            100% { opacity: 1; backdrop-filter: blur(10px); }
+        }
+        .animate-cinema { animation: cinema-fade 0.8s forwards; }
+        @keyframes magic-swirl {
+            0% { transform: rotate(0deg) scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: rotate(720deg) scale(1.5); opacity: 0; }
+        }
+        .magic-particle {
+            position: absolute;
+            width: 8px; height: 8px;
+            background: #fcd34d; border-radius: 50%;
+            filter: blur(2px); animation: magic-swirl 2s linear infinite;
+        }
+        @keyframes subtitles {
+            0% { transform: translateY(10px); opacity: 0; }
+            20% { transform: translateY(0); opacity: 1; }
+            80% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-10px); opacity: 0; }
+        }
+        .subtitle-text { animation: subtitles 4s ease-out forwards; }
+        @keyframes reveal-grandpa {
+            0% { transform: scale(0.8) translateY(50px); opacity: 0; filter: blur(20px); }
+            100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0px); }
+        }
+        .grandpa-reveal { animation: reveal-grandpa 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes tray-shine {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(1.5) drop-shadow(0 0 30px gold); }
+            100% { filter: brightness(1); }
+        }
+        .tray-glow { animation: tray-shine 2s infinite; }
+        .grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.05; pointer-events: none; z-index: 9999;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+<body class="overflow-x-hidden">
+    <div class="grain"></div>
+    <div id="root"></div>
+</body>
+</html>
